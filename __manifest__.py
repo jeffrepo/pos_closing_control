@@ -14,16 +14,16 @@
     'category': 'Sales/Point of Sale',
     'version': '1.01',
 
-    'depends': ['point_of_sale'],
+    'depends': ['point_of_sale','pos_hr'],
 
     'data': [
 
     ],
-    'assets':{
-        'web.assets_qweb': [
-            'pos_closing_control/static/src/xml/**/*',
-        ],    
-
+    'assets': {
+        'point_of_sale._assets_pos': [
+            'pos_closing_control/static/src/overrides/pos_close_popup/close_pos_popup.xml',
+        ],
     },
     'license': 'LGPL-3',
 }
+

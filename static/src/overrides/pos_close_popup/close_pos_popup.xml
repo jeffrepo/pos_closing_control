@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-inherit="point_of_sale.ClosePosPopup"
+       t-inherit-mode="extension"
+       owl="1">
+
+        <!-- Bloque principal: mantener contenedor para no romper pos_hr -->
+        <xpath expr="//div[hasclass('payment-methods-overview')]" position="replace">
+            <div class="payment-methods-overview"></div>
+        </xpath>
+
+        <!-- Eliminar bloque extra que agrega pos_hr para cash -->
+        <xpath expr="//div[hasclass('payment-methods-overview')]/following-sibling::t[1]" position="replace"/>
+
+        <!-- Nota de cierre -->
+        <xpath expr="//div[hasclass('notes-container')]" position="replace">
+            <div class="notes-container d-flex flex-column flex-sm-row gap-3 pt-3">
+                <div class="closing-notes-container d-flex flex-column flex-grow-1 align-items-start">
+                    <label class="form-label" for="closingNotes">Nota de cierre</label>
+                    <textarea class="closing-notes form-control"
+                              id="closingNotes"
+                              placeholder="Agregar una nota de cierre..."
+                              t-model="state.notes"/>
+                </div>
+            </div>
+        </xpath>
+
+    </t>
+
+    <t t-inherit="pos_hr.ClosePosPopup"
+       t-inherit-mode="extension"
+       owl="1">
+        <xpath expr="//t[@t-if='pos.config.module_pos_hr']" position="replace"/>
+    </t>
+
+</templates>
